@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.LayersClear
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PowerSettingsNew
@@ -72,6 +73,7 @@ fun SettingsScreen(
         val prefs = remember { ovh.dep.pam.data.AppPrefs(context) }
         var requireBiometric by remember { mutableStateOf(prefs.requireBiometricOnStart) }
         var disableScreenshots by remember { mutableStateOf(prefs.disableScreenshots) }
+        var hideAuthOverlay by remember { mutableStateOf(prefs.hideAuthOverlay) }
         var autoStartOnBoot by remember { mutableStateOf(prefs.autoStartOnBoot) }
         var enableTimer by remember { mutableStateOf(prefs.enableServiceTimer) }
         var startHour by remember { mutableStateOf(prefs.timerStartHour) }
@@ -138,6 +140,17 @@ fun SettingsScreen(
                 onCheckedChange = { 
                     disableScreenshots = it
                     prefs.disableScreenshots = it 
+                }
+            )
+
+            SwitchSettingsItem(
+                icon = Icons.Filled.LayersClear,
+                title = stringResource(R.string.settings_hide_auth_overlay_title),
+                subtitle = stringResource(R.string.settings_hide_auth_overlay_desc),
+                checked = hideAuthOverlay,
+                onCheckedChange = {
+                    hideAuthOverlay = it
+                    prefs.hideAuthOverlay = it
                 }
             )
 
